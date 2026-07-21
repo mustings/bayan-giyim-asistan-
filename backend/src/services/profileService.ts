@@ -29,3 +29,7 @@ export function getCurrentProfile(): Profile | null {
 
   return row ? toProfile(row) : null;
 }
+
+export function formatProfileContext(profile: Profile): string {
+  return `${profile.heightCm} cm boy, ${profile.bodyType} vücut tipi, ${profile.skinTone} cilt tonu, ${profile.hairColor} saç rengi.`;
+}

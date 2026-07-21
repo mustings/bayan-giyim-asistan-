@@ -1,6 +1,7 @@
 import type { Profile, ProfileInput } from "../types/profile";
 import type { Recommendation } from "../types/recommendation";
 import type { TrendEntry, TrendFilters } from "../types/trend";
+import type { ChatTurn } from "../types/chat";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:3001";
 
@@ -86,4 +87,27 @@ export async function removeFavorite(trendId: string): Promise<void> {
     method: "DELETE",
   });
   if (!res.ok) throw new Error("Favoriden cikarilamadi");
+}
+
+export class ChatUnavailableError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "ChatUnavailableError";
+  }
+}
+
+export async function sendChatMessage(message: string, history: ChatTurn[]): Promise<string> {
+  const res = await fetch(`${API_BASE_URL}/api/chat`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message, history }),
+  });
+  if (!res.ok) {
+    if (res.status === 503) {
+      throw new ChatUnavailableError("AI asistanı şu anda kullanılamıyor.");
+    }
+    throw new Error("Mesaj gönderilemedi, lütfen tekrar deneyin.");
+  }
+  const data = await res.json();
+  return data.reply;
 }
