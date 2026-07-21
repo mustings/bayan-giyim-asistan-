@@ -5,9 +5,10 @@ import { RecommendationsPage } from "./pages/RecommendationsPage";
 import { TrendsPage } from "./pages/TrendsPage";
 import { FavoritesPage } from "./pages/FavoritesPage";
 import { ChatPage } from "./pages/ChatPage";
+import { BusinessPage } from "./pages/BusinessPage";
 
 type BackendStatus = "checking" | "online" | "offline";
-type Tab = "profil" | "oneriler" | "trendler" | "favoriler" | "sohbet";
+type Tab = "profil" | "oneriler" | "trendler" | "favoriler" | "sohbet" | "business";
 
 const TABS: { id: Tab; label: string }[] = [
   { id: "profil", label: "Profilim" },
@@ -15,6 +16,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "trendler", label: "Trendler" },
   { id: "favoriler", label: "Favoriler" },
   { id: "sohbet", label: "Sohbet" },
+  { id: "business", label: "Business" },
 ];
 
 function App() {
@@ -68,6 +70,7 @@ function App() {
       {tab === "trendler" && <TrendsPage />}
       {tab === "favoriler" && <FavoritesPage />}
       {tab === "sohbet" && <ChatPage />}
+      {tab === "business" && <BusinessPage />}
     </div>
   );
 }
