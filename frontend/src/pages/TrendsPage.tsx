@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { getTrendFilters, getTrends } from "../services/api";
+import { getTrendFilters, getTrends, getFavorites, addFavorite, removeFavorite } from "../services/api";
 import type { TrendEntry } from "../types/trend";
+import { TrendCard } from "../components/TrendCard";
 
 export function TrendsPage() {
   const [countries, setCountries] = useState<string[]>([]);
@@ -8,6 +9,7 @@ export function TrendsPage() {
   const [country, setCountry] = useState<string>("");
   const [season, setSeason] = useState<string>("");
   const [trends, setTrends] = useState<TrendEntry[]>([]);
+  const [favoriteIds, setFavoriteIds] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -15,6 +17,7 @@ export function TrendsPage() {
       setCountries(filters.countries);
       setSeasons(filters.seasons);
     });
+    getFavorites().then((favorites) => setFavoriteIds(new Set(favorites.map((f) => f.id))));
   }, []);
 
   useEffect(() => {
@@ -23,6 +26,27 @@ export function TrendsPage() {
       .then(setTrends)
       .finally(() => setLoading(false));
   }, [country, season]);
+
+  async function handleToggleFavorite(trendId: string) {
+    const isFavorite = favoriteIds.has(trendId);
+    setFavoriteIds((prev) => {
+      const next = new Set(prev);
+      if (isFavorite) next.delete(trendId);
+      else next.add(trendId);
+      return next;
+    });
+    try {
+      if (isFavorite) await removeFavorite(trendId);
+      else await addFavorite(trendId);
+    } catch {
+      setFavoriteIds((prev) => {
+        const next = new Set(prev);
+        if (isFavorite) next.add(trendId);
+        else next.delete(trendId);
+        return next;
+      });
+    }
+  }
 
   return (
     <div className="w-full max-w-2xl flex flex-col gap-4">
@@ -61,24 +85,12 @@ export function TrendsPage() {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {trends.map((trend) => (
-            <div key={trend.id} className="border border-neutral-200 rounded-lg p-4 bg-white">
-              <p className="text-xs text-neutral-500 mb-1">
-                {trend.country} · {trend.season}
-              </p>
-              <h3 className="font-semibold text-neutral-900 mb-1">{trend.title}</h3>
-              <p className="text-sm text-neutral-600 mb-2">{trend.description}</p>
-              <div className="flex flex-wrap gap-1 mb-2">
-                {trend.colors.map((color) => (
-                  <span
-                    key={color}
-                    className="text-xs px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-700"
-                  >
-                    {color}
-                  </span>
-                ))}
-              </div>
-              <p className="text-xs text-neutral-500">{trend.keyPieces.join(", ")}</p>
-            </div>
+            <TrendCard
+              key={trend.id}
+              trend={trend}
+              isFavorite={favoriteIds.has(trend.id)}
+              onToggleFavorite={handleToggleFavorite}
+            />
           ))}
         </div>
       )}

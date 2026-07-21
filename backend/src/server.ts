@@ -4,6 +4,7 @@ import "./db";
 import { profileRouter } from "./routes/profile";
 import { recommendationsRouter } from "./routes/recommendations";
 import { trendsRouter } from "./routes/trends";
+import { favoritesRouter } from "./routes/favorites";
 
 const app = express();
 const PORT = process.env.PORT ?? 3001;
@@ -18,6 +19,7 @@ app.get("/health", (_req, res) => {
 app.use("/api", profileRouter);
 app.use("/api", recommendationsRouter);
 app.use("/api", trendsRouter);
+app.use("/api", favoritesRouter);
 
 app.listen(PORT, () => {
   console.log(`Backend ${PORT} portunda calisiyor`);

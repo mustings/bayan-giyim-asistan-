@@ -3,14 +3,16 @@ import { checkBackendHealth } from "./services/api";
 import { ProfilePage } from "./pages/ProfilePage";
 import { RecommendationsPage } from "./pages/RecommendationsPage";
 import { TrendsPage } from "./pages/TrendsPage";
+import { FavoritesPage } from "./pages/FavoritesPage";
 
 type BackendStatus = "checking" | "online" | "offline";
-type Tab = "profil" | "oneriler" | "trendler";
+type Tab = "profil" | "oneriler" | "trendler" | "favoriler";
 
 const TABS: { id: Tab; label: string }[] = [
   { id: "profil", label: "Profilim" },
   { id: "oneriler", label: "Öneriler" },
   { id: "trendler", label: "Trendler" },
+  { id: "favoriler", label: "Favoriler" },
 ];
 
 function App() {
@@ -62,6 +64,7 @@ function App() {
       {tab === "profil" && <ProfilePage />}
       {tab === "oneriler" && <RecommendationsPage />}
       {tab === "trendler" && <TrendsPage />}
+      {tab === "favoriler" && <FavoritesPage />}
     </div>
   );
 }

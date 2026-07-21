@@ -65,3 +65,25 @@ export async function getTrends(filter: { country?: string; season?: string }): 
   if (!res.ok) throw new Error("Trendler alinamadi");
   return res.json();
 }
+
+export async function getFavorites(): Promise<TrendEntry[]> {
+  const res = await fetch(`${API_BASE_URL}/api/favorites`);
+  if (!res.ok) throw new Error("Favoriler alinamadi");
+  return res.json();
+}
+
+export async function addFavorite(trendId: string): Promise<void> {
+  const res = await fetch(`${API_BASE_URL}/api/favorites`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ trendId }),
+  });
+  if (!res.ok) throw new Error("Favoriye eklenemedi");
+}
+
+export async function removeFavorite(trendId: string): Promise<void> {
+  const res = await fetch(`${API_BASE_URL}/api/favorites/${encodeURIComponent(trendId)}`, {
+    method: "DELETE",
+  });
+  if (!res.ok) throw new Error("Favoriden cikarilamadi");
+}
