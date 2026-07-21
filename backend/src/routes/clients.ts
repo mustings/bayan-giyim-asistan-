@@ -3,6 +3,7 @@ import { z } from "zod";
 import { clientStore } from "../db";
 import { requireAuth } from "../middleware/requireAuth";
 import { BODY_TYPES, SKIN_TONES, HAIR_COLORS } from "../types/profile";
+import { buildRecommendation } from "../services/recommendationEngine";
 
 export const clientsRouter = Router();
 clientsRouter.use(requireAuth);
@@ -72,6 +73,33 @@ clientsRouter.put("/business/clients/:id", (req, res) => {
   }
 
   res.json(updated);
+});
+
+clientsRouter.get("/business/clients/:id/recommendations", (req, res) => {
+  const clientId = parseClientId(req.params.id);
+  if (clientId === null) {
+    res.status(400).json({ error: "Gecersiz musteri id" });
+    return;
+  }
+
+  const client = clientStore.get(res.locals.stylistUserId, clientId);
+  if (!client) {
+    res.status(404).json({ error: "Musteri bulunamadi" });
+    return;
+  }
+
+  if (!client.bodyType || !client.skinTone || !client.hairColor) {
+    res.status(422).json({ error: "Musterinin stil profili eksik (vucut tipi, cilt tonu, sac rengi)" });
+    return;
+  }
+
+  const recommendation = buildRecommendation({
+    bodyType: client.bodyType,
+    skinTone: client.skinTone,
+    hairColor: client.hairColor,
+  });
+
+  res.json(recommendation);
 });
 
 clientsRouter.delete("/business/clients/:id", (req, res) => {
