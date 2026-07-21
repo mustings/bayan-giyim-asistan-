@@ -1,4 +1,5 @@
 import type { Profile, ProfileInput } from "../types/profile";
+import type { Recommendation } from "../types/recommendation";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:3001";
 
@@ -38,5 +39,12 @@ export async function saveProfile(input: ProfileInput): Promise<Profile> {
     }
     throw new Error("Profil kaydedilemedi");
   }
+  return res.json();
+}
+
+export async function getRecommendations(): Promise<Recommendation | null> {
+  const res = await fetch(`${API_BASE_URL}/api/recommendations`);
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error("Oneriler alinamadi");
   return res.json();
 }

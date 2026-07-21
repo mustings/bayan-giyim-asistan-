@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 import { checkBackendHealth } from "./services/api";
 import { ProfilePage } from "./pages/ProfilePage";
+import { RecommendationsPage } from "./pages/RecommendationsPage";
 
 type BackendStatus = "checking" | "online" | "offline";
+type Tab = "profil" | "oneriler";
 
 function App() {
   const [status, setStatus] = useState<BackendStatus>("checking");
+  const [tab, setTab] = useState<Tab>("profil");
 
   useEffect(() => {
     checkBackendHealth().then((ok) => setStatus(ok ? "online" : "offline"));
@@ -34,7 +37,28 @@ function App() {
         </span>
       </div>
 
-      <ProfilePage />
+      <nav className="flex gap-2">
+        <button
+          type="button"
+          onClick={() => setTab("profil")}
+          className={`px-4 py-2 rounded text-sm ${
+            tab === "profil" ? "bg-neutral-900 text-white" : "bg-neutral-200 text-neutral-700"
+          }`}
+        >
+          Profilim
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab("oneriler")}
+          className={`px-4 py-2 rounded text-sm ${
+            tab === "oneriler" ? "bg-neutral-900 text-white" : "bg-neutral-200 text-neutral-700"
+          }`}
+        >
+          Öneriler
+        </button>
+      </nav>
+
+      {tab === "profil" ? <ProfilePage /> : <RecommendationsPage />}
     </div>
   );
 }
