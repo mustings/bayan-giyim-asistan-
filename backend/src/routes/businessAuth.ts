@@ -1,13 +1,14 @@
 import { Router } from "express";
 import { z } from "zod";
-import { db, sessionStore } from "../db";
+import { db, sessionStore, LOCAL_USER_EMAIL } from "../db";
 import { hashPassword, verifyPassword } from "../services/authService";
 import { requireAuth } from "../middleware/requireAuth";
+import { authRateLimiter } from "../middleware/rateLimiters";
 
 export const businessAuthRouter = Router();
 
 const credentialsSchema = z.object({
-  email: z.string().trim().email(),
+  email: z.string().trim().toLowerCase().email(),
   password: z.string().min(8).max(200),
 });
 
@@ -16,13 +17,18 @@ interface UserRow {
   password_hash: string;
 }
 
-businessAuthRouter.post("/business/auth/register", async (req, res) => {
+businessAuthRouter.post("/business/auth/register", authRateLimiter, async (req, res) => {
   const parsed = credentialsSchema.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: "Gecersiz kayit bilgisi", details: parsed.error.issues });
     return;
   }
   const { email, password } = parsed.data;
+
+  if (email === LOCAL_USER_EMAIL) {
+    res.status(409).json({ error: "Bu e-posta zaten kayitli" });
+    return;
+  }
 
   const existing = db.prepare("SELECT id FROM users WHERE email = ?").get(email);
   if (existing) {
@@ -40,7 +46,7 @@ businessAuthRouter.post("/business/auth/register", async (req, res) => {
   res.status(201).json({ token, email });
 });
 
-businessAuthRouter.post("/business/auth/login", async (req, res) => {
+businessAuthRouter.post("/business/auth/login", authRateLimiter, async (req, res) => {
   const parsed = credentialsSchema.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: "Gecersiz giris bilgisi" });

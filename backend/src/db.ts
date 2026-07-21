@@ -28,7 +28,7 @@ export const clientStore = createClientStore(db);
  * e-posta ile eslestirme, bireysel modun stilist kayitlarindan
  * etkilenmemesini garantiler.
  */
-const LOCAL_USER_EMAIL = "local@bayan-giyim-asistani.local";
+export const LOCAL_USER_EMAIL = "local@bayan-giyim-asistani.local";
 
 export function getDefaultUserId(): number {
   const existing = db

@@ -22,11 +22,11 @@ function parseClientId(raw: string): number | null {
   return Number.isInteger(id) ? id : null;
 }
 
-clientsRouter.get("/business/clients", (_req, res) => {
+clientsRouter.get("/", (_req, res) => {
   res.json(clientStore.list(res.locals.stylistUserId));
 });
 
-clientsRouter.post("/business/clients", (req, res) => {
+clientsRouter.post("/", (req, res) => {
   const parsed = clientInputSchema.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: "Gecersiz musteri verisi", details: parsed.error.issues });
@@ -37,7 +37,7 @@ clientsRouter.post("/business/clients", (req, res) => {
   res.status(201).json(client);
 });
 
-clientsRouter.get("/business/clients/:id", (req, res) => {
+clientsRouter.get("/:id", (req, res) => {
   const clientId = parseClientId(req.params.id);
   if (clientId === null) {
     res.status(400).json({ error: "Gecersiz musteri id" });
@@ -53,7 +53,7 @@ clientsRouter.get("/business/clients/:id", (req, res) => {
   res.json(client);
 });
 
-clientsRouter.put("/business/clients/:id", (req, res) => {
+clientsRouter.put("/:id", (req, res) => {
   const clientId = parseClientId(req.params.id);
   if (clientId === null) {
     res.status(400).json({ error: "Gecersiz musteri id" });
@@ -75,7 +75,7 @@ clientsRouter.put("/business/clients/:id", (req, res) => {
   res.json(updated);
 });
 
-clientsRouter.get("/business/clients/:id/recommendations", (req, res) => {
+clientsRouter.get("/:id/recommendations", (req, res) => {
   const clientId = parseClientId(req.params.id);
   if (clientId === null) {
     res.status(400).json({ error: "Gecersiz musteri id" });
@@ -102,7 +102,7 @@ clientsRouter.get("/business/clients/:id/recommendations", (req, res) => {
   res.json(recommendation);
 });
 
-clientsRouter.delete("/business/clients/:id", (req, res) => {
+clientsRouter.delete("/:id", (req, res) => {
   const clientId = parseClientId(req.params.id);
   if (clientId === null) {
     res.status(400).json({ error: "Gecersiz musteri id" });
