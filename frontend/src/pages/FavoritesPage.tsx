@@ -23,12 +23,12 @@ export function FavoritesPage() {
   }
 
   if (loading) {
-    return <p className="text-neutral-500">Yükleniyor...</p>;
+    return <p className="text-muted">Yükleniyor...</p>;
   }
 
   if (favorites.length === 0) {
     return (
-      <p className="text-neutral-600 text-sm max-w-sm text-center">
+      <p className="text-muted text-sm max-w-sm text-center">
         Henüz favori trend eklemediniz. "Trendler" sekmesinden kalp ikonuna tıklayarak
         ekleyebilirsiniz.
       </p>

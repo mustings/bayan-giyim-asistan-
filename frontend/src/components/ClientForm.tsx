@@ -18,6 +18,10 @@ interface ClientFormProps {
   onCancel: () => void;
 }
 
+const labelClass = "flex flex-col gap-1.5 text-sm text-muted";
+const inputClass =
+  "w-full bg-surface-2 border border-border rounded-md px-3 py-2.5 text-cream focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors";
+
 export function ClientForm({ initial, onSubmit, onCancel }: ClientFormProps) {
   const [displayName, setDisplayName] = useState(initial?.displayName ?? "");
   const [heightCm, setHeightCm] = useState<string>(initial?.heightCm?.toString() ?? "");
@@ -51,24 +55,24 @@ export function ClientForm({ initial, onSubmit, onCancel }: ClientFormProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="w-full max-w-sm flex flex-col gap-4 bg-white p-6 rounded-lg shadow-sm border border-neutral-200"
+      className="w-full max-w-sm flex flex-col gap-4 bg-surface p-8 rounded-xl border border-border shadow-[0_0_50px_-20px_rgba(201,162,75,0.25)]"
     >
-      <h2 className="text-xl font-semibold text-neutral-900">
+      <h2 className="font-display text-2xl text-cream">
         {initial ? "Müşteriyi Düzenle" : "Yeni Müşteri"}
       </h2>
 
-      <label className="flex flex-col gap-1 text-sm text-neutral-700">
+      <label className={labelClass}>
         İsim
         <input
           type="text"
           value={displayName}
           onChange={(e) => setDisplayName(e.target.value)}
-          className="border border-neutral-300 rounded px-3 py-2"
+          className={inputClass}
           required
         />
       </label>
 
-      <label className="flex flex-col gap-1 text-sm text-neutral-700">
+      <label className={labelClass}>
         Boy (cm)
         <input
           type="number"
@@ -76,17 +80,13 @@ export function ClientForm({ initial, onSubmit, onCancel }: ClientFormProps) {
           max={230}
           value={heightCm}
           onChange={(e) => setHeightCm(e.target.value)}
-          className="border border-neutral-300 rounded px-3 py-2"
+          className={inputClass}
         />
       </label>
 
-      <label className="flex flex-col gap-1 text-sm text-neutral-700">
+      <label className={labelClass}>
         Vücut Tipi
-        <select
-          value={bodyType}
-          onChange={(e) => setBodyType(e.target.value as BodyType)}
-          className="border border-neutral-300 rounded px-3 py-2"
-        >
+        <select value={bodyType} onChange={(e) => setBodyType(e.target.value as BodyType)} className={inputClass}>
           <option value="">Seçilmedi</option>
           {BODY_TYPES.map((type) => (
             <option key={type} value={type}>
@@ -96,13 +96,9 @@ export function ClientForm({ initial, onSubmit, onCancel }: ClientFormProps) {
         </select>
       </label>
 
-      <label className="flex flex-col gap-1 text-sm text-neutral-700">
+      <label className={labelClass}>
         Cilt Tonu
-        <select
-          value={skinTone}
-          onChange={(e) => setSkinTone(e.target.value as SkinTone)}
-          className="border border-neutral-300 rounded px-3 py-2"
-        >
+        <select value={skinTone} onChange={(e) => setSkinTone(e.target.value as SkinTone)} className={inputClass}>
           <option value="">Seçilmedi</option>
           {SKIN_TONES.map((tone) => (
             <option key={tone} value={tone}>
@@ -112,12 +108,12 @@ export function ClientForm({ initial, onSubmit, onCancel }: ClientFormProps) {
         </select>
       </label>
 
-      <label className="flex flex-col gap-1 text-sm text-neutral-700">
+      <label className={labelClass}>
         Saç Rengi
         <select
           value={hairColor}
           onChange={(e) => setHairColor(e.target.value as HairColor)}
-          className="border border-neutral-300 rounded px-3 py-2"
+          className={inputClass}
         >
           <option value="">Seçilmedi</option>
           {HAIR_COLORS.map((color) => (
@@ -128,34 +124,29 @@ export function ClientForm({ initial, onSubmit, onCancel }: ClientFormProps) {
         </select>
       </label>
 
-      <label className="flex flex-col gap-1 text-sm text-neutral-700">
+      <label className={labelClass}>
         Notlar
-        <textarea
-          value={notes}
-          onChange={(e) => setNotes(e.target.value)}
-          className="border border-neutral-300 rounded px-3 py-2"
-          rows={3}
-        />
+        <textarea value={notes} onChange={(e) => setNotes(e.target.value)} className={inputClass} rows={3} />
       </label>
 
       <div className="flex gap-2">
         <button
           type="submit"
           disabled={submitting}
-          className="flex-1 bg-neutral-900 text-white rounded px-4 py-2 disabled:opacity-50"
+          className="flex-1 bg-gold text-ink font-medium rounded-md px-4 py-2.5 hover:bg-gold-soft transition-colors disabled:opacity-50"
         >
           {submitting ? "Kaydediliyor..." : "Kaydet"}
         </button>
         <button
           type="button"
           onClick={onCancel}
-          className="flex-1 bg-neutral-200 text-neutral-700 rounded px-4 py-2"
+          className="flex-1 bg-surface-2 border border-border text-muted rounded-md px-4 py-2.5 hover:text-cream transition-colors"
         >
           Vazgeç
         </button>
       </div>
 
-      {error && <p className="text-red-600 text-sm">{error}</p>}
+      {error && <p className="text-red-400 text-sm">{error}</p>}
     </form>
   );
 }

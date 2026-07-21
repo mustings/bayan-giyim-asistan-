@@ -14,6 +14,10 @@ import {
 
 type SaveState = "idle" | "saving" | "saved" | "error";
 
+const labelClass = "flex flex-col gap-1.5 text-sm text-muted";
+const inputClass =
+  "w-full bg-surface-2 border border-border rounded-md px-3 py-2.5 text-cream focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors";
+
 export function ProfilePage() {
   const [loading, setLoading] = useState(true);
   const [heightCm, setHeightCm] = useState(165);
@@ -52,17 +56,20 @@ export function ProfilePage() {
   }
 
   if (loading) {
-    return <p className="text-neutral-500">Profil yükleniyor...</p>;
+    return <p className="text-muted">Profil yükleniyor...</p>;
   }
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="w-full max-w-sm flex flex-col gap-4 bg-white p-6 rounded-lg shadow-sm border border-neutral-200"
+      className="w-full max-w-sm flex flex-col gap-5 bg-surface p-8 rounded-xl border border-border shadow-[0_0_50px_-20px_rgba(201,162,75,0.25)]"
     >
-      <h2 className="text-xl font-semibold text-neutral-900">Profilim</h2>
+      <div>
+        <h2 className="font-display text-2xl text-cream">Profilim</h2>
+        <p className="text-xs text-muted mt-1">Size özel önerilerin temeli olacak bilgiler.</p>
+      </div>
 
-      <label className="flex flex-col gap-1 text-sm text-neutral-700">
+      <label className={labelClass}>
         Boy (cm)
         <input
           type="number"
@@ -70,18 +77,14 @@ export function ProfilePage() {
           max={230}
           value={heightCm}
           onChange={(e) => setHeightCm(Number(e.target.value))}
-          className="border border-neutral-300 rounded px-3 py-2"
+          className={inputClass}
           required
         />
       </label>
 
-      <label className="flex flex-col gap-1 text-sm text-neutral-700">
+      <label className={labelClass}>
         Vücut Tipi
-        <select
-          value={bodyType}
-          onChange={(e) => setBodyType(e.target.value as BodyType)}
-          className="border border-neutral-300 rounded px-3 py-2"
-        >
+        <select value={bodyType} onChange={(e) => setBodyType(e.target.value as BodyType)} className={inputClass}>
           {BODY_TYPES.map((type) => (
             <option key={type} value={type}>
               {BODY_TYPE_LABELS[type]}
@@ -90,13 +93,9 @@ export function ProfilePage() {
         </select>
       </label>
 
-      <label className="flex flex-col gap-1 text-sm text-neutral-700">
+      <label className={labelClass}>
         Cilt Tonu
-        <select
-          value={skinTone}
-          onChange={(e) => setSkinTone(e.target.value as SkinTone)}
-          className="border border-neutral-300 rounded px-3 py-2"
-        >
+        <select value={skinTone} onChange={(e) => setSkinTone(e.target.value as SkinTone)} className={inputClass}>
           {SKIN_TONES.map((tone) => (
             <option key={tone} value={tone}>
               {SKIN_TONE_LABELS[tone]}
@@ -105,12 +104,12 @@ export function ProfilePage() {
         </select>
       </label>
 
-      <label className="flex flex-col gap-1 text-sm text-neutral-700">
+      <label className={labelClass}>
         Saç Rengi
         <select
           value={hairColor}
           onChange={(e) => setHairColor(e.target.value as HairColor)}
-          className="border border-neutral-300 rounded px-3 py-2"
+          className={inputClass}
         >
           {HAIR_COLORS.map((color) => (
             <option key={color} value={color}>
@@ -123,17 +122,13 @@ export function ProfilePage() {
       <button
         type="submit"
         disabled={saveState === "saving"}
-        className="bg-neutral-900 text-white rounded px-4 py-2 disabled:opacity-50"
+        className="bg-gold text-ink font-medium rounded-md px-4 py-2.5 hover:bg-gold-soft transition-colors disabled:opacity-50"
       >
         {saveState === "saving" ? "Kaydediliyor..." : "Kaydet"}
       </button>
 
-      {saveState === "saved" && (
-        <p className="text-green-600 text-sm">Profil kaydedildi.</p>
-      )}
-      {saveState === "error" && (
-        <p className="text-red-600 text-sm">{errorMessage}</p>
-      )}
+      {saveState === "saved" && <p className="text-emerald-400 text-sm">Profil kaydedildi.</p>}
+      {saveState === "error" && <p className="text-red-400 text-sm">{errorMessage}</p>}
     </form>
   );
 }

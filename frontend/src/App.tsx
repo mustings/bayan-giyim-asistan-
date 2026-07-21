@@ -28,36 +28,43 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col items-center gap-6 bg-neutral-50 text-neutral-900 py-10 px-4">
-      <h1 className="text-3xl font-semibold">Bayan Giyim Asistanı</h1>
-      <div className="flex items-center gap-2 text-sm">
-        <span
-          className={`h-2.5 w-2.5 rounded-full ${
-            status === "online"
-              ? "bg-green-500"
-              : status === "offline"
-                ? "bg-red-500"
-                : "bg-yellow-500"
-          }`}
-        />
-        <span>
-          Backend durumu:{" "}
-          {status === "checking"
-            ? "kontrol ediliyor..."
-            : status === "online"
-              ? "bağlı"
-              : "bağlı değil"}
-        </span>
-      </div>
+    <div className="min-h-screen flex flex-col items-center bg-ink text-cream py-12 px-4">
+      <header className="flex flex-col items-center gap-3 mb-8">
+        <p className="text-gold text-xs tracking-[0.35em] uppercase">Kişisel Stil Danışmanı</p>
+        <h1 className="font-display text-4xl sm:text-5xl font-semibold tracking-wide text-center">
+          Bayan Giyim Asistanı
+        </h1>
+        <div className="h-px w-24 bg-gradient-to-r from-transparent via-gold to-transparent" />
+        <div className="flex items-center gap-2 text-xs text-muted mt-1">
+          <span
+            className={`h-1.5 w-1.5 rounded-full ${
+              status === "online"
+                ? "bg-emerald-400"
+                : status === "offline"
+                  ? "bg-red-400"
+                  : "bg-gold animate-pulse"
+            }`}
+          />
+          <span>
+            {status === "checking"
+              ? "bağlantı kontrol ediliyor..."
+              : status === "online"
+                ? "sunucuya bağlı"
+                : "sunucuya bağlı değil"}
+          </span>
+        </div>
+      </header>
 
-      <nav className="flex gap-2">
+      <nav className="flex flex-wrap justify-center gap-1 mb-10 border border-border rounded-full p-1 bg-surface">
         {TABS.map(({ id, label }) => (
           <button
             key={id}
             type="button"
             onClick={() => setTab(id)}
-            className={`px-4 py-2 rounded text-sm ${
-              tab === id ? "bg-neutral-900 text-white" : "bg-neutral-200 text-neutral-700"
+            className={`px-4 py-1.5 rounded-full text-sm transition-colors ${
+              tab === id
+                ? "bg-gold text-ink font-medium"
+                : "text-muted hover:text-cream"
             }`}
           >
             {label}
@@ -65,12 +72,14 @@ function App() {
         ))}
       </nav>
 
-      {tab === "profil" && <ProfilePage />}
-      {tab === "oneriler" && <RecommendationsPage />}
-      {tab === "trendler" && <TrendsPage />}
-      {tab === "favoriler" && <FavoritesPage />}
-      {tab === "sohbet" && <ChatPage />}
-      {tab === "business" && <BusinessPage />}
+      <main className="w-full flex flex-col items-center">
+        {tab === "profil" && <ProfilePage />}
+        {tab === "oneriler" && <RecommendationsPage />}
+        {tab === "trendler" && <TrendsPage />}
+        {tab === "favoriler" && <FavoritesPage />}
+        {tab === "sohbet" && <ChatPage />}
+        {tab === "business" && <BusinessPage />}
+      </main>
     </div>
   );
 }

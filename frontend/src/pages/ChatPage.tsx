@@ -37,28 +37,28 @@ export function ChatPage() {
 
   return (
     <div className="w-full max-w-lg flex flex-col gap-3">
-      <div className="border border-neutral-200 rounded-lg bg-white p-4 h-96 overflow-y-auto flex flex-col gap-3">
+      <div className="border border-border rounded-xl bg-surface p-4 h-96 overflow-y-auto flex flex-col gap-3">
         {messages.length === 0 && (
-          <p className="text-neutral-400 text-sm text-center my-auto">
+          <p className="text-muted text-sm text-center my-auto">
             Stil danışmanına bir soru sorun, örn. "Yarın iş görüşmesine ne giysem?"
           </p>
         )}
         {messages.map((msg, i) => (
           <div
             key={i}
-            className={`max-w-[85%] rounded-lg px-3 py-2 text-sm whitespace-pre-wrap ${
+            className={`max-w-[85%] rounded-lg px-3.5 py-2.5 text-sm whitespace-pre-wrap ${
               msg.role === "user"
-                ? "self-end bg-neutral-900 text-white"
-                : "self-start bg-neutral-100 text-neutral-900"
+                ? "self-end bg-gold text-ink"
+                : "self-start bg-surface-2 text-cream border border-border"
             }`}
           >
             {msg.text}
           </div>
         ))}
-        {sending && <p className="text-neutral-400 text-sm">Yazıyor...</p>}
+        {sending && <p className="text-muted text-sm">Yazıyor...</p>}
       </div>
 
-      {error && <p className="text-red-600 text-sm">{error}</p>}
+      {error && <p className="text-red-400 text-sm">{error}</p>}
 
       <form onSubmit={handleSend} className="flex gap-2">
         <input
@@ -66,13 +66,13 @@ export function ChatPage() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Mesajınızı yazın..."
-          className="flex-1 border border-neutral-300 rounded px-3 py-2 text-sm"
+          className="flex-1 bg-surface border border-border rounded-md px-3 py-2 text-sm text-cream focus:outline-none focus:border-gold"
           disabled={sending}
         />
         <button
           type="submit"
           disabled={sending || !input.trim()}
-          className="bg-neutral-900 text-white rounded px-4 py-2 text-sm disabled:opacity-50"
+          className="bg-gold text-ink font-medium rounded-md px-4 py-2 text-sm hover:bg-gold-soft transition-colors disabled:opacity-50"
         >
           Gönder
         </button>

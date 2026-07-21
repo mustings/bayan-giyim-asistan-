@@ -54,7 +54,7 @@ export function TrendsPage() {
         <select
           value={country}
           onChange={(e) => setCountry(e.target.value)}
-          className="border border-neutral-300 rounded px-3 py-2 text-sm"
+          className="bg-surface border border-border rounded-md px-3 py-2 text-sm text-cream focus:outline-none focus:border-gold"
         >
           <option value="">Tüm Ülkeler</option>
           {countries.map((c) => (
@@ -67,7 +67,7 @@ export function TrendsPage() {
         <select
           value={season}
           onChange={(e) => setSeason(e.target.value)}
-          className="border border-neutral-300 rounded px-3 py-2 text-sm"
+          className="bg-surface border border-border rounded-md px-3 py-2 text-sm text-cream focus:outline-none focus:border-gold"
         >
           <option value="">Tüm Sezonlar</option>
           {seasons.map((s) => (
@@ -79,9 +79,9 @@ export function TrendsPage() {
       </div>
 
       {loading ? (
-        <p className="text-neutral-500">Yükleniyor...</p>
+        <p className="text-muted">Yükleniyor...</p>
       ) : trends.length === 0 ? (
-        <p className="text-neutral-500 text-sm">Bu filtreyle eşleşen trend bulunamadı.</p>
+        <p className="text-muted text-sm">Bu filtreyle eşleşen trend bulunamadı.</p>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {trends.map((trend) => (
