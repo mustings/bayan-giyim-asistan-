@@ -4,6 +4,7 @@ import fs from "node:fs";
 import { initSchema } from "./schema";
 import { createFavoriteStore } from "./services/favoriteService";
 import { createSessionStore } from "./services/sessionStore";
+import { createClientStore } from "./services/clientService";
 
 const DB_DIR = path.join(__dirname, "..", "db");
 const DB_PATH = path.join(DB_DIR, "app.db");
@@ -18,6 +19,7 @@ initSchema(db);
 
 export const favoriteStore = createFavoriteStore(db);
 export const sessionStore = createSessionStore(db);
+export const clientStore = createClientStore(db);
 
 /**
  * Bireysel (auth'suz) mod icin sabit bir "yerel kullanici" e-postasi.

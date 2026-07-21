@@ -7,6 +7,7 @@ import { trendsRouter } from "./routes/trends";
 import { favoritesRouter } from "./routes/favorites";
 import { chatRouter } from "./routes/chat";
 import { businessAuthRouter } from "./routes/businessAuth";
+import { clientsRouter } from "./routes/clients";
 
 const app = express();
 const PORT = process.env.PORT ?? 3001;
@@ -24,6 +25,7 @@ app.use("/api", trendsRouter);
 app.use("/api", favoritesRouter);
 app.use("/api", chatRouter);
 app.use("/api", businessAuthRouter);
+app.use("/api", clientsRouter);
 
 app.listen(PORT, () => {
   console.log(`Backend ${PORT} portunda calisiyor`);
