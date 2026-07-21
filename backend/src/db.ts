@@ -21,11 +21,29 @@ db.exec(`
 
   CREATE TABLE IF NOT EXISTS profiles (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id INTEGER NOT NULL REFERENCES users(id),
+    user_id INTEGER NOT NULL UNIQUE REFERENCES users(id),
     height_cm INTEGER,
     body_type TEXT,
     skin_tone TEXT,
     hair_color TEXT,
-    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
   );
 `);
+
+/**
+ * Henuz kimlik dogrulama (auth) yok. Tek kullanicilik bu asamada,
+ * ilk cagrida otomatik olusturulan sabit bir kullaniciya calisir.
+ * Faz 8 (business modu) oncesi gercek auth ile degistirilecek.
+ */
+export function getDefaultUserId(): number {
+  const existing = db
+    .prepare("SELECT id FROM users ORDER BY id LIMIT 1")
+    .get() as { id: number } | undefined;
+  if (existing) return existing.id;
+
+  const result = db
+    .prepare("INSERT INTO users (email, password_hash) VALUES (?, ?)")
+    .run("local@bayan-giyim-asistani.local", "no-auth-yet");
+  return Number(result.lastInsertRowid);
+}

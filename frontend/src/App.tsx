@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { checkBackendHealth } from "./services/api";
+import { ProfilePage } from "./pages/ProfilePage";
 
 type BackendStatus = "checking" | "online" | "offline";
 
@@ -11,10 +12,9 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-neutral-50 text-neutral-900">
+    <div className="min-h-screen flex flex-col items-center gap-6 bg-neutral-50 text-neutral-900 py-10 px-4">
       <h1 className="text-3xl font-semibold">Bayan Giyim Asistanı</h1>
-      <p className="text-neutral-600">Frontend iskeleti çalışıyor.</p>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 text-sm">
         <span
           className={`h-2.5 w-2.5 rounded-full ${
             status === "online"
@@ -33,6 +33,8 @@ function App() {
               : "bağlı değil"}
         </span>
       </div>
+
+      <ProfilePage />
     </div>
   );
 }
