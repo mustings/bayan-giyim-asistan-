@@ -1,5 +1,6 @@
 import type { Profile, ProfileInput } from "../types/profile";
 import type { Recommendation } from "../types/recommendation";
+import type { TrendEntry, TrendFilters } from "../types/trend";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:3001";
 
@@ -46,5 +47,21 @@ export async function getRecommendations(): Promise<Recommendation | null> {
   const res = await fetch(`${API_BASE_URL}/api/recommendations`);
   if (res.status === 404) return null;
   if (!res.ok) throw new Error("Oneriler alinamadi");
+  return res.json();
+}
+
+export async function getTrendFilters(): Promise<TrendFilters> {
+  const res = await fetch(`${API_BASE_URL}/api/trends/filters`);
+  if (!res.ok) throw new Error("Filtre secenekleri alinamadi");
+  return res.json();
+}
+
+export async function getTrends(filter: { country?: string; season?: string }): Promise<TrendEntry[]> {
+  const params = new URLSearchParams();
+  if (filter.country) params.set("country", filter.country);
+  if (filter.season) params.set("season", filter.season);
+
+  const res = await fetch(`${API_BASE_URL}/api/trends?${params.toString()}`);
+  if (!res.ok) throw new Error("Trendler alinamadi");
   return res.json();
 }

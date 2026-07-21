@@ -2,9 +2,16 @@ import { useEffect, useState } from "react";
 import { checkBackendHealth } from "./services/api";
 import { ProfilePage } from "./pages/ProfilePage";
 import { RecommendationsPage } from "./pages/RecommendationsPage";
+import { TrendsPage } from "./pages/TrendsPage";
 
 type BackendStatus = "checking" | "online" | "offline";
-type Tab = "profil" | "oneriler";
+type Tab = "profil" | "oneriler" | "trendler";
+
+const TABS: { id: Tab; label: string }[] = [
+  { id: "profil", label: "Profilim" },
+  { id: "oneriler", label: "Öneriler" },
+  { id: "trendler", label: "Trendler" },
+];
 
 function App() {
   const [status, setStatus] = useState<BackendStatus>("checking");
@@ -38,27 +45,23 @@ function App() {
       </div>
 
       <nav className="flex gap-2">
-        <button
-          type="button"
-          onClick={() => setTab("profil")}
-          className={`px-4 py-2 rounded text-sm ${
-            tab === "profil" ? "bg-neutral-900 text-white" : "bg-neutral-200 text-neutral-700"
-          }`}
-        >
-          Profilim
-        </button>
-        <button
-          type="button"
-          onClick={() => setTab("oneriler")}
-          className={`px-4 py-2 rounded text-sm ${
-            tab === "oneriler" ? "bg-neutral-900 text-white" : "bg-neutral-200 text-neutral-700"
-          }`}
-        >
-          Öneriler
-        </button>
+        {TABS.map(({ id, label }) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setTab(id)}
+            className={`px-4 py-2 rounded text-sm ${
+              tab === id ? "bg-neutral-900 text-white" : "bg-neutral-200 text-neutral-700"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
       </nav>
 
-      {tab === "profil" ? <ProfilePage /> : <RecommendationsPage />}
+      {tab === "profil" && <ProfilePage />}
+      {tab === "oneriler" && <RecommendationsPage />}
+      {tab === "trendler" && <TrendsPage />}
     </div>
   );
 }
